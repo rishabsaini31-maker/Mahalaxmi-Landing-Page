@@ -5,7 +5,7 @@ document.getElementById("login").addEventListener("submit", function (e) {
   const password = document.getElementById("password").value;
 
   // Simple authentication (in production, use proper authentication)
-  if (username === "admin" && password === "admin") {
+  if (username === "rishabsainiupw3112@gmail.com" && password === "RSS3112") {
     document.getElementById("login-form").style.display = "none";
     document.getElementById("admin-dashboard").style.display = "block";
     loadSavedImages();
