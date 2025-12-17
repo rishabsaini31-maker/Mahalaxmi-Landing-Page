@@ -31,7 +31,6 @@ function loadSavedImages() {
   images.forEach((img) => {
     const savedUrl = localStorage.getItem(img + "Image");
     if (savedUrl) {
-      document.getElementById(img + "-url").value = savedUrl;
       document.getElementById(img + "-preview").src = savedUrl;
     }
   });
@@ -39,13 +38,20 @@ function loadSavedImages() {
 
 // Update image function
 function updateImage(imageType) {
-  const url = document.getElementById(imageType + "-url").value;
-  if (url) {
-    localStorage.setItem(imageType + "Image", url);
-    document.getElementById(imageType + "-preview").src = url;
-    alert("Image updated successfully!");
+  const fileInput = document.getElementById(imageType + "-file");
+  const file = fileInput.files[0];
+
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const base64 = e.target.result;
+      localStorage.setItem(imageType + "Image", base64);
+      document.getElementById(imageType + "-preview").src = base64;
+      alert("Image updated successfully!");
+    };
+    reader.readAsDataURL(file);
   } else {
-    alert("Please enter a valid URL");
+    alert("Please select a file");
   }
 }
 
@@ -59,7 +65,7 @@ function addNewProduct() {
   productDiv.className = "product-item-admin";
   productDiv.innerHTML = `
         <img id="${newProductId}-preview" src="https://via.placeholder.com/250x250/CCCCCC/FFFFFF?text=New+Product" alt="New Product">
-        <input type="text" id="${newProductId}-url" placeholder="New Product Image URL" value="https://via.placeholder.com/250x250/CCCCCC/FFFFFF?text=New+Product">
+        <input type="file" id="${newProductId}-file" accept="image/*">
         <button onclick="updateImage('${newProductId}')">Update</button>
         <button onclick="removeProduct('${newProductId}')">Remove</button>
     `;

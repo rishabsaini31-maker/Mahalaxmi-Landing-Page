@@ -1,107 +1,150 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin Login - Mahalaxmi Store</title>
-    <link rel="stylesheet" href="admin.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
+    <link rel="stylesheet" href="admin.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
     <div class="container">
-        <div id="login-form">
-            <h2>Admin Login</h2>
-            <form id="login">
-                <div class="form-group">
-                    <label for="username">Username:</label>
-                    <input type="text" id="username" required>
-                </div>
-                <div class="form-group">
-                    <label for="password">Password:</label>
-                    <input type="password" id="password" required>
-                </div>
-                <button type="submit">Login</button>
-            </form>
+      <div id="login-form">
+        <h2>Admin Login</h2>
+        <form id="login">
+          <div class="form-group">
+            <label for="username">Username:</label>
+            <input type="text" id="username" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" required />
+          </div>
+          <button type="submit">Login</button>
+        </form>
+      </div>
+
+      <div id="admin-dashboard" style="display: none">
+        <h2>Admin Dashboard - Image Management</h2>
+
+        <div class="image-section">
+          <h3>Hero Image</h3>
+          <div class="image-preview">
+            <img
+              id="hero-preview"
+              src="https://via.placeholder.com/600x400/FF6B6B/FFFFFF?text=Beautiful+Gifts"
+              alt="Hero"
+            />
+          </div>
+          <input type="file" id="hero-file" accept="image/*" />
+          <button onclick="updateImage('hero')">Update Hero Image</button>
         </div>
 
-        <div id="admin-dashboard" style="display: none;">
-            <h2>Admin Dashboard - Image Management</h2>
-
-            <div class="image-section">
-                <h3>Hero Image</h3>
-                <div class="image-preview">
-                    <img id="hero-preview" src="https://via.placeholder.com/600x400/FF6B6B/FFFFFF?text=Beautiful+Gifts" alt="Hero">
-                </div>
-                <input type="text" id="hero-url" placeholder="Image URL" value="https://via.placeholder.com/600x400/FF6B6B/FFFFFF?text=Beautiful+Gifts">
-                <button onclick="updateImage('hero')">Update Hero Image</button>
+        <div class="image-section">
+          <h3>Category Images</h3>
+          <div class="category-images">
+            <div class="category-item">
+              <img
+                id="birthday-preview"
+                src="https://via.placeholder.com/200x200/4ECDC4/FFFFFF?text=Birthday"
+                alt="Birthday"
+              />
+              <input type="file" id="birthday-file" accept="image/*" />
+              <button onclick="updateImage('birthday')">Update</button>
             </div>
-
-            <div class="image-section">
-                <h3>Category Images</h3>
-                <div class="category-images">
-                    <div class="category-item">
-                        <img id="birthday-preview" src="https://via.placeholder.com/200x200/4ECDC4/FFFFFF?text=Birthday" alt="Birthday">
-                        <input type="text" id="birthday-url" placeholder="Birthday Image URL" value="https://via.placeholder.com/200x200/4ECDC4/FFFFFF?text=Birthday">
-                        <button onclick="updateImage('birthday')">Update</button>
-                    </div>
-                    <div class="category-item">
-                        <img id="anniversary-preview" src="https://via.placeholder.com/200x200/45B7D1/FFFFFF?text=Anniversary" alt="Anniversary">
-                        <input type="text" id="anniversary-url" placeholder="Anniversary Image URL" value="https://via.placeholder.com/200x200/45B7D1/FFFFFF?text=Anniversary">
-                        <button onclick="updateImage('anniversary')">Update</button>
-                    </div>
-                    <div class="category-item">
-                        <img id="wedding-preview" src="https://via.placeholder.com/200x200/F7DC6F/FFFFFF?text=Wedding" alt="Wedding">
-                        <input type="text" id="wedding-url" placeholder="Wedding Image URL" value="https://via.placeholder.com/200x200/F7DC6F/FFFFFF?text=Wedding">
-                        <button onclick="updateImage('wedding')">Update</button>
-                    </div>
-                    <div class="category-item">
-                        <img id="corporate-preview" src="https://via.placeholder.com/200x200/BB8FCE/FFFFFF?text=Corporate" alt="Corporate">
-                        <input type="text" id="corporate-url" placeholder="Corporate Image URL" value="https://via.placeholder.com/200x200/BB8FCE/FFFFFF?text=Corporate">
-                        <button onclick="updateImage('corporate')">Update</button>
-                    </div>
-                </div>
+            <div class="category-item">
+              <img
+                id="anniversary-preview"
+                src="https://via.placeholder.com/200x200/45B7D1/FFFFFF?text=Anniversary"
+                alt="Anniversary"
+              />
+              <input type="file" id="anniversary-file" accept="image/*" />
+              <button onclick="updateImage('anniversary')">Update</button>
             </div>
-
-            <div class="image-section">
-                <h3>Product Images</h3>
-                <div id="products-container">
-                    <div class="product-item-admin">
-                        <img id="product1-preview" src="https://via.placeholder.com/250x250/FF9999/FFFFFF?text=Rose+Bouquet" alt="Product 1">
-                        <input type="text" id="product1-url" placeholder="Product 1 Image URL" value="https://via.placeholder.com/250x250/FF9999/FFFFFF?text=Rose+Bouquet">
-                        <button onclick="updateImage('product1')">Update</button>
-                    </div>
-                    <div class="product-item-admin">
-                        <img id="product2-preview" src="https://via.placeholder.com/250x250/99FF99/FFFFFF?text=Chocolate+Box" alt="Product 2">
-                        <input type="text" id="product2-url" placeholder="Product 2 Image URL" value="https://via.placeholder.com/250x250/99FF99/FFFFFF?text=Chocolate+Box">
-                        <button onclick="updateImage('product2')">Update</button>
-                    </div>
-                    <div class="product-item-admin">
-                        <img id="product3-preview" src="https://via.placeholder.com/250x250/9999FF/FFFFFF?text=Perfume" alt="Product 3">
-                        <input type="text" id="product3-url" placeholder="Product 3 Image URL" value="https://via.placeholder.com/250x250/9999FF/FFFFFF?text=Perfume">
-                        <button onclick="updateImage('product3')">Update</button>
-                    </div>
-                    <div class="product-item-admin">
-                        <img id="product4-preview" src="https://via.placeholder.com/250x250/FFFF99/FFFFFF?text=Jewelry" alt="Product 4">
-                        <input type="text" id="product4-url" placeholder="Product 4 Image URL" value="https://via.placeholder.com/250x250/FFFF99/FFFFFF?text=Jewelry">
-                        <button onclick="updateImage('product4')">Update</button>
-                    </div>
-                </div>
-                <button onclick="addNewProduct()">Add New Product</button>
+            <div class="category-item">
+              <img
+                id="wedding-preview"
+                src="https://via.placeholder.com/200x200/F7DC6F/FFFFFF?text=Wedding"
+                alt="Wedding"
+              />
+              <input type="file" id="wedding-file" accept="image/*" />
+              <button onclick="updateImage('wedding')">Update</button>
             </div>
-
-            <div class="image-section">
-                <h3>About Image</h3>
-                <div class="image-preview">
-                    <img id="about-preview" src="https://via.placeholder.com/400x300/FF6B6B/FFFFFF?text=Our+Store" alt="About">
-                </div>
-                <input type="text" id="about-url" placeholder="About Image URL" value="https://via.placeholder.com/400x300/FF6B6B/FFFFFF?text=Our+Store">
-                <button onclick="updateImage('about')">Update About Image</button>
+            <div class="category-item">
+              <img
+                id="corporate-preview"
+                src="https://via.placeholder.com/200x200/BB8FCE/FFFFFF?text=Corporate"
+                alt="Corporate"
+              />
+              <input type="file" id="corporate-file" accept="image/*" />
+              <button onclick="updateImage('corporate')">Update</button>
             </div>
-
-            <button onclick="logout()">Logout</button>
+          </div>
         </div>
+
+        <div class="image-section">
+          <h3>Product Images</h3>
+          <div id="products-container">
+            <div class="product-item-admin">
+              <img
+                id="product1-preview"
+                src="https://via.placeholder.com/250x250/FF9999/FFFFFF?text=Rose+Bouquet"
+                alt="Product 1"
+              />
+              <input type="file" id="product1-file" accept="image/*" />
+              <button onclick="updateImage('product1')">Update</button>
+            </div>
+            <div class="product-item-admin">
+              <img
+                id="product2-preview"
+                src="https://via.placeholder.com/250x250/99FF99/FFFFFF?text=Chocolate+Box"
+                alt="Product 2"
+              />
+              <input type="file" id="product2-file" accept="image/*" />
+              <button onclick="updateImage('product2')">Update</button>
+            </div>
+            <div class="product-item-admin">
+              <img
+                id="product3-preview"
+                src="https://via.placeholder.com/250x250/9999FF/FFFFFF?text=Perfume"
+                alt="Product 3"
+              />
+              <input type="file" id="product3-file" accept="image/*" />
+              <button onclick="updateImage('product3')">Update</button>
+            </div>
+            <div class="product-item-admin">
+              <img
+                id="product4-preview"
+                src="https://via.placeholder.com/250x250/FFFF99/FFFFFF?text=Jewelry"
+                alt="Product 4"
+              />
+              <input type="file" id="product4-file" accept="image/*" />
+              <button onclick="updateImage('product4')">Update</button>
+            </div>
+          </div>
+          <button onclick="addNewProduct()">Add New Product</button>
+        </div>
+
+        <div class="image-section">
+          <h3>About Image</h3>
+          <div class="image-preview">
+            <img
+              id="about-preview"
+              src="https://via.placeholder.com/400x300/FF6B6B/FFFFFF?text=Our+Store"
+              alt="About"
+            />
+          </div>
+          <input type="file" id="about-file" accept="image/*" />
+          <button onclick="updateImage('about')">Update About Image</button>
+        </div>
+
+        <button onclick="logout()">Logout</button>
+      </div>
     </div>
 
     <script src="admin.js"></script>
-</body>
+  </body>
 </html>
