@@ -1,3 +1,61 @@
+// Load images from localStorage on page load
+document.addEventListener('DOMContentLoaded', function() {
+    loadImagesFromStorage();
+});
+
+// Function to load images from localStorage
+function loadImagesFromStorage() {
+    // Hero image
+    const heroImage = localStorage.getItem('heroImage');
+    if (heroImage) {
+        document.querySelector('.hero-image img').src = heroImage;
+    }
+
+    // Category images
+    const categories = ['birthday', 'anniversary', 'wedding', 'corporate'];
+    categories.forEach(cat => {
+        const catImage = localStorage.getItem(cat + 'Image');
+        if (catImage) {
+            const imgElement = document.querySelector(`img[alt*="${cat.charAt(0).toUpperCase() + cat.slice(1)}"]`);
+            if (imgElement) {
+                imgElement.src = catImage;
+            }
+        }
+    });
+
+    // Product images - load existing and add new ones
+    const productGrid = document.querySelector('.product-grid');
+    const existingProducts = productGrid.querySelectorAll('.product-item');
+
+    // Update existing products
+    existingProducts.forEach((item, index) => {
+        const productImage = localStorage.getItem('product' + (index + 1) + 'Image');
+        if (productImage) {
+            item.querySelector('img').src = productImage;
+        }
+    });
+
+    // Add new products from localStorage
+    let productIndex = existingProducts.length + 1;
+    while (localStorage.getItem('product' + productIndex + 'Image')) {
+        const newProductDiv = document.createElement('div');
+        newProductDiv.className = 'product-item';
+        newProductDiv.innerHTML = `
+            <img src="${localStorage.getItem('product' + productIndex + 'Image')}" alt="Product ${productIndex}">
+            <h3>New Product</h3>
+            <button class="inquire-btn">Inquire Now</button>
+        `;
+        productGrid.appendChild(newProductDiv);
+        productIndex++;
+    }
+
+    // About image
+    const aboutImage = localStorage.getItem('aboutImage');
+    if (aboutImage) {
+        document.querySelector('.about-image img').src = aboutImage;
+    }
+}
+
 // Smooth scrolling for navigation links
 document.querySelectorAll('nav a').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
