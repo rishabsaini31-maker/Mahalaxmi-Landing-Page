@@ -13,15 +13,17 @@ document.querySelectorAll('nav a').forEach(anchor => {
     });
 });
 
-// Cart functionality
-let cartCount = 0;
-const cartBtn = document.querySelector('.cart-btn');
-
-document.querySelectorAll('.add-to-cart').forEach(button => {
+// Inquiry functionality
+document.querySelectorAll('.inquire-btn').forEach(button => {
     button.addEventListener('click', function() {
-        cartCount++;
-        cartBtn.textContent = `Cart (${cartCount})`;
-        showNotification('Item added to cart!');
+        showNotification('Thank you for your interest! We\'ll contact you soon.');
+    });
+});
+
+document.querySelector('.contact-btn').addEventListener('click', function() {
+    window.scrollTo({
+        top: document.getElementById('contact').offsetTop - 70,
+        behavior: 'smooth'
     });
 });
 
