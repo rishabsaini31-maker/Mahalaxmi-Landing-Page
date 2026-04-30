@@ -10,11 +10,17 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
       rel="stylesheet"
     />
+    <script src="https://cdn.tailwindcss.com"></script>
   </head>
   <body>
     <header>
       <div class="container">
         <div class="logo">
+          <img
+            id="logo-image"
+            src="https://via.placeholder.com/50x50/FF6B6B/FFFFFF?text=Logo"
+            alt="Mahalaxmi Store Logo"
+          />
           <h1>Mahalaxmi Store</h1>
         </div>
         <nav>
@@ -27,7 +33,9 @@
           </ul>
         </nav>
         <div class="header-actions">
-          <button class="contact-btn">Contact Us</button>
+          <button class="button">
+            <span class="text_button">Contact Us</span>
+          </button>
         </div>
       </div>
     </header>
@@ -35,12 +43,71 @@
     <section id="home" class="hero">
       <div class="container">
         <div class="hero-content">
+          <div class="hero-buttons" style="display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 20px;">
+            <button
+              class="relative group border-none bg-transparent p-0 outline-none cursor-pointer font-mono font-light uppercase text-base"
+            >
+              <span
+                class="absolute top-0 left-0 w-full h-full bg-black bg-opacity-25 rounded-lg transform translate-y-0.5 transition duration-[600ms] ease-[cubic-bezier(0.3,0.7,0.4,1)] group-hover:translate-y-1 group-hover:duration-[250ms] group-active:translate-y-px"
+              ></span>
+
+              <span
+                class="absolute top-0 left-0 w-full h-full rounded-lg bg-gradient-to-l from-[hsl(217,33%,16%)] via-[hsl(217,33%,32%)] to-[hsl(217,33%,16%)]"
+              ></span>
+
+              <div
+                class="relative flex items-center justify-between py-3 px-6 text-lg text-white rounded-lg transform -translate-y-1 bg-gradient-to-r from-[#f27121] via-[#e94057] to-[#8a2387] gap-3 transition duration-[600ms] ease-[cubic-bezier(0.3,0.7,0.4,1)] group-hover:-translate-y-1.5 group-hover:duration-[250ms] group-active:-translate-y-0.5 brightness-100 group-hover:brightness-110"
+              >
+                <span class="select-none">Wholesale</span>
+
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  class="w-5 h-5 ml-2 -mr-1 transition duration-250 group-hover:translate-x-1"
+                >
+                  <path
+                    clip-rule="evenodd"
+                    d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                    fill-rule="evenodd"
+                  ></path>
+                </svg>
+              </div>
+            </button>
+            <button
+              class="relative group border-none bg-transparent p-0 outline-none cursor-pointer font-mono font-light uppercase text-base"
+            >
+              <span
+                class="absolute top-0 left-0 w-full h-full bg-black bg-opacity-25 rounded-lg transform translate-y-0.5 transition duration-[600ms] ease-[cubic-bezier(0.3,0.7,0.4,1)] group-hover:translate-y-1 group-hover:duration-[250ms] group-active:translate-y-px"
+              ></span>
+
+              <span
+                class="absolute top-0 left-0 w-full h-full rounded-lg bg-gradient-to-l from-[hsl(217,33%,16%)] via-[hsl(217,33%,32%)] to-[hsl(217,33%,16%)]"
+              ></span>
+
+              <div
+                class="relative flex items-center justify-between py-3 px-6 text-lg text-white rounded-lg transform -translate-y-1 bg-gradient-to-r from-[#f27121] via-[#e94057] to-[#8a2387] gap-3 transition duration-[600ms] ease-[cubic-bezier(0.3,0.7,0.4,1)] group-hover:-translate-y-1.5 group-hover:duration-[250ms] group-active:-translate-y-0.5 brightness-100 group-hover:brightness-110"
+              >
+                <span class="select-none">B2B</span>
+
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  class="w-5 h-5 ml-2 -mr-1 transition duration-250 group-hover:translate-x-1"
+                >
+                  <path
+                    clip-rule="evenodd"
+                    d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                    fill-rule="evenodd"
+                  ></path>
+                </svg>
+              </div>
+            </button>
+          </div>
           <h2>Find the Perfect Gift for Every Moment</h2>
           <p>
             Discover exquisite gifts for birthdays, anniversaries, weddings, and
             more. Fast delivery across the city.
           </p>
-          <a href="#products" class="cta-btn">Shop Now</a>
         </div>
         <div class="hero-image">
           <img
@@ -51,42 +118,178 @@
       </div>
     </section>
 
+    <section id="carousel" class="carousel">
+      <div class="container">
+        <h2>Featured Images</h2>
+        <div class="carousel-container">
+          <div class="carousel-slide">
+            <img
+              src="https://via.placeholder.com/800x400/FF6B6B/FFFFFF?text=Image+1"
+              alt="Featured Image 1"
+            />
+            <img
+              src="https://via.placeholder.com/800x400/4ECDC4/FFFFFF?text=Image+2"
+              alt="Featured Image 2"
+            />
+            <img
+              src="https://via.placeholder.com/800x400/45B7D1/FFFFFF?text=Image+3"
+              alt="Featured Image 3"
+            />
+            <img
+              src="https://via.placeholder.com/800x400/F7DC6F/FFFFFF?text=Image+4"
+              alt="Featured Image 4"
+            />
+            <img
+              src="https://via.placeholder.com/800x400/BB8FCE/FFFFFF?text=Image+5"
+              alt="Featured Image 5"
+            />
+          </div>
+        </div>
+        <button class="carousel-btn prev" onclick="prevSlide()">
+          &#10094;
+        </button>
+        <button class="carousel-btn next" onclick="nextSlide()">
+          &#10095;
+        </button>
+      </div>
+    </section>
+
     <section id="categories" class="categories">
       <div class="container">
         <h2>Gift Categories</h2>
         <div class="category-grid">
-          <div class="category-item">
-            <img
-              src="https://via.placeholder.com/200x200/4ECDC4/FFFFFF?text=Birthday"
-              alt="Birthday Gifts"
-            />
-            <h3>Birthday Gifts</h3>
-            <p>Celebrate with joy</p>
-          </div>
-          <div class="category-item">
-            <img
-              src="https://via.placeholder.com/200x200/45B7D1/FFFFFF?text=Anniversary"
-              alt="Anniversary Gifts"
-            />
-            <h3>Anniversary Gifts</h3>
-            <p>Romantic surprises</p>
-          </div>
-          <div class="category-item">
-            <img
-              src="https://via.placeholder.com/200x200/F7DC6F/FFFFFF?text=Wedding"
-              alt="Wedding Gifts"
-            />
-            <h3>Wedding Gifts</h3>
-            <p>Elegant collections</p>
-          </div>
-          <div class="category-item">
-            <img
-              src="https://via.placeholder.com/200x200/BB8FCE/FFFFFF?text=Corporate"
-              alt="Corporate Gifts"
-            />
-            <h3>Corporate Gifts</h3>
-            <p>Professional choices</p>
-          </div>
+          <a href="category.html?cat=homedecor" class="category-link">
+            <div class="category-item large">
+              <img
+                src="https://via.placeholder.com/400x200/BBCCAA/FFFFFF?text=Home+Decor+Gift"
+                alt="Homedecor"
+              />
+              <h3>Home Decor Gift</h3>
+              <p>Beautiful home items</p>
+            </div>
+          </a>
+          <a href="category.html?cat=wallwatches" class="category-link">
+            <div class="category-item small">
+              <img
+                src="https://via.placeholder.com/200x200/AABBCC/FFFFFF?text=Wall+Watches+Gift"
+                alt="Wallwatches"
+              />
+              <h3>Wall Watches Gift</h3>
+              <p>Timely decor</p>
+            </div>
+          </a>
+          <a href="category.html?cat=photoframes" class="category-link">
+            <div class="category-item wide">
+              <img
+                src="https://via.placeholder.com/400x150/CCAABB/FFFFFF?text=Photo+Frames+Gift"
+                alt="Photoframes"
+              />
+              <h3>Photo Frames Gift</h3>
+              <p>Cherish memories</p>
+            </div>
+          </a>
+          <a href="category.html?cat=godstatue" class="category-link">
+            <div class="category-item">
+              <img
+                src="https://via.placeholder.com/200x200/AACCBB/FFFFFF?text=God+Statue+Gift"
+                alt="Godstatue"
+              />
+              <h3>God Statue Gift</h3>
+              <p>Spiritual items</p>
+            </div>
+          </a>
+          <a href="category.html?cat=corporate" class="category-link">
+            <div class="category-item">
+              <img
+                src="https://via.placeholder.com/200x200/BB8FCE/FFFFFF?text=Corporate+Gift"
+                alt="Corporate"
+              />
+              <h3>Corporate Gift</h3>
+              <p>Professional choices</p>
+            </div>
+          </a>
+          <a href="category.html?cat=birthday" class="category-link">
+            <div class="category-item">
+              <img
+                src="https://via.placeholder.com/200x200/4ECDC4/FFFFFF?text=Birthday+Gift"
+                alt="Birthday"
+              />
+              <h3>Birthday Gift</h3>
+              <p>Celebrate with joy</p>
+            </div>
+          </a>
+          <a href="category.html?cat=wedding" class="category-link">
+            <div class="category-item">
+              <img
+                src="https://via.placeholder.com/200x200/F7DC6F/FFFFFF?text=Wedding+Gift"
+                alt="Wedding"
+              />
+              <h3>Wedding Gift</h3>
+              <p>Elegant collections</p>
+            </div>
+          </a>
+          <a href="category.html?cat=grocery" class="category-link">
+            <div class="category-item">
+              <img
+                src="https://via.placeholder.com/200x200/CCBBAA/FFFFFF?text=Grocery+Gift"
+                alt="Grocery"
+              />
+              <h3>Grocery Gift</h3>
+              <p>Essential supplies</p>
+            </div>
+          </a>
+          <a href="category.html?cat=anniversary" class="category-link">
+            <div class="category-item">
+              <img
+                src="https://via.placeholder.com/200x200/45B7D1/FFFFFF?text=Anniversary+Gift"
+                alt="Anniversary"
+              />
+              <h3>Anniversary Gift</h3>
+              <p>Romantic surprises</p>
+            </div>
+          </a>
+          <a href="category.html?cat=seasonablegift" class="category-link">
+            <div class="category-item">
+              <img
+                src="https://via.placeholder.com/200x200/AAFFBB/FFFFFF?text=Seasonable+Gift"
+                alt="Seasonablegift"
+              />
+              <h3>Seasonable Gift</h3>
+              <p>Seasonal delights</p>
+            </div>
+          </a>
+          <a href="category.html?cat=wallart" class="category-link">
+            <div class="category-item">
+              <img
+                src="https://via.placeholder.com/200x200/BBAACC/FFFFFF?text=Wall+Art+Gift"
+                alt="Wallart"
+              />
+              <h3>Wall Art Gift</h3>
+              <p>Artistic displays</p>
+            </div>
+          </a>
+          <a href="category.html?cat=valentinegift" class="category-link">
+            <div class="category-item">
+              <img
+                src="https://via.placeholder.com/200x200/FFBBAA/FFFFFF?text=Valentine+Gift"
+                alt="Valentinegift"
+              />
+              <h3>Valentine Gift</h3>
+              <p>Love and romance</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="video" class="video-section">
+      <div class="container">
+        <h2>Featured Video</h2>
+        <div class="video-container">
+          <video id="featured-video" autoplay muted loop>
+            <source src="" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
         </div>
       </div>
     </section>
@@ -95,37 +298,93 @@
       <div class="container">
         <h2>Featured Products</h2>
         <div class="product-grid">
-          <div class="product-item">
+          <div class="product-item" onclick="openProductModal(1)">
             <img
-              src="https://via.placeholder.com/250x250/FF9999/FFFFFF?text=Rose+Bouquet"
-              alt="Rose Bouquet"
+              src="https://via.placeholder.com/250x250/FF9999/FFFFFF?text=Rose+Bouquet+1"
+              alt="Rose Bouquet 1"
+            />
+            <img
+              src="https://via.placeholder.com/250x250/FF9999/FFFFFF?text=Rose+Bouquet+2"
+              alt="Rose Bouquet 2"
+              style="display: none"
+            />
+            <img
+              src="https://via.placeholder.com/250x250/FF9999/FFFFFF?text=Rose+Bouquet+3"
+              alt="Rose Bouquet 3"
+              style="display: none"
             />
             <h3>Rose Bouquet</h3>
-            <button class="inquire-btn">Inquire Now</button>
+            <a
+              class="inquire-btn"
+              href="https://wa.me/11234567890?text=Hi, I am interested in your products."
+              >Inquire Now</a
+            >
           </div>
-          <div class="product-item">
+          <div class="product-item" onclick="openProductModal(2)">
             <img
-              src="https://via.placeholder.com/250x250/99FF99/FFFFFF?text=Chocolate+Box"
-              alt="Chocolate Box"
+              src="https://via.placeholder.com/250x250/99FF99/FFFFFF?text=Chocolate+Box+1"
+              alt="Chocolate Box 1"
+            />
+            <img
+              src="https://via.placeholder.com/250x250/99FF99/FFFFFF?text=Chocolate+Box+2"
+              alt="Chocolate Box 2"
+              style="display: none"
+            />
+            <img
+              src="https://via.placeholder.com/250x250/99FF99/FFFFFF?text=Chocolate+Box+3"
+              alt="Chocolate Box 3"
+              style="display: none"
             />
             <h3>Chocolate Box</h3>
-            <button class="inquire-btn">Inquire Now</button>
+            <a
+              class="inquire-btn"
+              href="https://wa.me/11234567890?text=Hi, I am interested in your products."
+              >Inquire Now</a
+            >
           </div>
-          <div class="product-item">
+          <div class="product-item" onclick="openProductModal(3)">
             <img
-              src="https://via.placeholder.com/250x250/9999FF/FFFFFF?text=Perfume"
-              alt="Perfume"
+              src="https://via.placeholder.com/250x250/9999FF/FFFFFF?text=Perfume+1"
+              alt="Perfume 1"
+            />
+            <img
+              src="https://via.placeholder.com/250x250/9999FF/FFFFFF?text=Perfume+2"
+              alt="Perfume 2"
+              style="display: none"
+            />
+            <img
+              src="https://via.placeholder.com/250x250/9999FF/FFFFFF?text=Perfume+3"
+              alt="Perfume 3"
+              style="display: none"
             />
             <h3>Luxury Perfume</h3>
-            <button class="inquire-btn">Inquire Now</button>
+            <a
+              class="inquire-btn"
+              href="https://wa.me/11234567890?text=Hi, I am interested in your products."
+              >Inquire Now</a
+            >
           </div>
-          <div class="product-item">
+          <div class="product-item" onclick="openProductModal(4)">
             <img
-              src="https://via.placeholder.com/250x250/FFFF99/FFFFFF?text=Jewelry"
-              alt="Jewelry"
+              src="https://via.placeholder.com/250x250/FFFF99/FFFFFF?text=Jewelry+1"
+              alt="Jewelry 1"
+            />
+            <img
+              src="https://via.placeholder.com/250x250/FFFF99/FFFFFF?text=Jewelry+2"
+              alt="Jewelry 2"
+              style="display: none"
+            />
+            <img
+              src="https://via.placeholder.com/250x250/FFFF99/FFFFFF?text=Jewelry+3"
+              alt="Jewelry 3"
+              style="display: none"
             />
             <h3>Elegant Jewelry</h3>
-            <button class="inquire-btn">Inquire Now</button>
+            <a
+              class="inquire-btn"
+              href="https://wa.me/11234567890?text=Hi, I am interested in your products."
+              >Inquire Now</a
+            >
           </div>
         </div>
       </div>
@@ -136,12 +395,32 @@
         <h2>About Mahalaxmi Store</h2>
         <div class="about-content">
           <div class="about-text">
-            <p>Welcome to Mahalaxmi Store, your premier destination for exquisite gifts that celebrate life's special moments. Established with a passion for bringing joy through thoughtful presents, we have been serving our community with the finest selection of gifts for over a decade.</p>
-            <p>Our curated collection includes everything from elegant birthday surprises to romantic anniversary gifts, beautiful wedding presents, and professional corporate offerings. We pride ourselves on our personalized service, ensuring that every gift reflects the unique relationship it represents.</p>
-            <p>At Mahalaxmi Store, we believe that the perfect gift is more than just an item – it's a way to express love, appreciation, and celebration. Let us help you find that perfect expression for your special someone.</p>
+            <p>
+              Welcome to Mahalaxmi Store, your premier destination for exquisite
+              gifts that celebrate life's special moments. Established with a
+              passion for bringing joy through thoughtful presents, we have been
+              serving our community with the finest selection of gifts for over
+              a decade.
+            </p>
+            <p>
+              Our curated collection includes everything from elegant birthday
+              surprises to romantic anniversary gifts, beautiful wedding
+              presents, and professional corporate offerings. We pride ourselves
+              on our personalized service, ensuring that every gift reflects the
+              unique relationship it represents.
+            </p>
+            <p>
+              At Mahalaxmi Store, we believe that the perfect gift is more than
+              just an item – it's a way to express love, appreciation, and
+              celebration. Let us help you find that perfect expression for your
+              special someone.
+            </p>
           </div>
           <div class="about-image">
-            <img src="https://via.placeholder.com/400x300/FF6B6B/FFFFFF?text=Our+Store" alt="Mahalaxmi Store">
+            <img
+              src="https://via.placeholder.com/400x300/FF6B6B/FFFFFF?text=Our+Store"
+              alt="Mahalaxmi Store"
+            />
           </div>
         </div>
       </div>
@@ -153,15 +432,15 @@
         <div class="testimonial-grid">
           <div class="testimonial-item">
             <p>"Amazing quality and fast delivery! Highly recommend."</p>
-            <cite>- Sarah Johnson</cite>
+            <cite>- Monika Saini</cite>
           </div>
           <div class="testimonial-item">
             <p>"Perfect gifts for every occasion. Great customer service."</p>
-            <cite>- Mike Chen</cite>
+            <cite>- Nirma Parmar</cite>
           </div>
           <div class="testimonial-item">
             <p>"Beautiful packaging and thoughtful items. Will order again."</p>
-            <cite>- Emily Davis</cite>
+            <cite>- Yash Patil</cite>
           </div>
         </div>
       </div>
@@ -185,16 +464,24 @@
           </div>
           <div class="footer-section">
             <h3>Contact Us</h3>
-            <p>Email: info@mahalaxmistore.com</p>
-            <p>Phone: +1 (123) 456-7890</p>
-            <p>Address: 123 Gift Street, City, State 12345</p>
+            <p>Email: ranveersain64@gmail.com </p>
+            <p>Phone: +91 8769140688 , 6378831514</p>
+            <p>Address: Mahalaxmi Plaza, Gandinagar , Kolhapur , Maharashtra 416119 </p>
           </div>
         </div>
         <div class="footer-bottom">
-          <p>&copy; 2023 Mahalaxmi Store. All rights reserved.</p>
+          <p>&copy; 2020 Mahalaxmi Store. All rights reserved.</p>
         </div>
       </div>
     </footer>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeProductModal()">&times;</span>
+        <div id="modal-images"></div>
+      </div>
+    </div>
 
     <script src="script.js"></script>
   </body>

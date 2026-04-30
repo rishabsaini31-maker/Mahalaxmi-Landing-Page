@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Category - Mahalaxmi Store</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo">
+          <img
+            id="logo-image"
+            src="https://via.placeholder.com/50x50/FF6B6B/FFFFFF?text=Logo"
+            alt="Mahalaxmi Store Logo"
+          />
+          <h1>Mahalaxmi Store</h1>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#categories">Categories</a></li>
+            <li><a href="index.html#products">Products</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <button class="button">
+            <span class="text_button">Contact Us</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section id="category" class="category-page">
+      <div class="container">
+        <h2 id="category-title">Category</h2>
+        <div class="category-images-grid">
+          <div class="category-image-item">
+            <img id="cat1" src="https://via.placeholder.com/300x300/CCCCCC/FFFFFF?text=Image+1" alt="Category Image 1">
+          </div>
+          <div class="category-image-item">
+            <img id="cat2" src="https://via.placeholder.com/300x300/CCCCCC/FFFFFF?text=Image+2" alt="Category Image 2">
+          </div>
+          <div class="category-image-item">
+            <img id="cat3" src="https://via.placeholder.com/300x300/CCCCCC/FFFFFF?text=Image+3" alt="Category Image 3">
+          </div>
+          <div class="category-image-item">
+            <img id="cat4" src="https://via.placeholder.com/300x300/CCCCCC/FFFFFF?text=Image+4" alt="Category Image 4">
+          </div>
+          <div class="category-image-item">
+            <img id="cat5" src="https://via.placeholder.com/300x300/CCCCCC/FFFFFF?text=Image+5" alt="Category Image 5">
+          </div>
+          <div class="category-image-item">
+            <img id="cat6" src="https://via.placeholder.com/300x300/CCCCCC/FFFFFF?text=Image+6" alt="Category Image 6">
+          </div>
+          <div class="category-image-item">
+            <img id="cat7" src="https://via.placeholder.com/300x300/CCCCCC/FFFFFF?text=Image+7" alt="Category Image 7">
+          </div>
+          <div class="category-image-item">
+            <img id="cat8" src="https://via.placeholder.com/300x300/CCCCCC/FFFFFF?text=Image+8" alt="Category Image 8">
+          </div>
+          <div class="category-image-item">
+            <img id="cat9" src="https://via.placeholder.com/300x300/CCCCCC/FFFFFF?text=Image+9" alt="Category Image 9">
+          </div>
+          <div class="category-image-item">
+            <img id="cat10" src="https://via.placeholder.com/300x300/CCCCCC/FFFFFF?text=Image+10" alt="Category Image 10">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Mahalaxmi Store</h3>
+            <p>Your one-stop shop for premium gifts.</p>
+          </div>
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="index.html#categories">Categories</a></li>
+              <li><a href="index.html#products">Products</a></li>
+              <li><a href="index.html#about">About</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Contact Us</h3>
+            <p>Email: info@mahalaxmistore.com</p>
+            <p>Phone: +1 (123) 456-7890</p>
+            <p>Address: 123 Gift Street, City, State 12345</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2023 Mahalaxmi Store. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      // Get category from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const cat = urlParams.get('cat');
+      if (cat) {
+        // Set title
+        const titles = {
+          homedecor: 'Home Decor Gift',
+          wallwatches: 'Wall Watches Gift',
+          photoframes: 'Photo Frames Gift',
+          godstatue: 'God Statue Gift',
+          corporate: 'Corporate Gift',
+          birthday: 'Birthday Gift',
+          wedding: 'Wedding Gift',
+          grocery: 'Grocery Gift',
+          anniversary: 'Anniversary Gift',
+          seasonablegift: 'Seasonable Gift',
+          wallart: 'Wall Art Gift',
+          valentinegift: 'Valentine Gift'
+        };
+        document.getElementById('category-title').textContent = titles[cat] || 'Category';
+
+        // Load images
+        for (let i = 1; i <= 10; i++) {
+          const img = document.getElementById('cat' + i);
+          const src = localStorage.getItem(cat + i + 'Image');
+          if (src) {
+            img.src = src;
+          }
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -31,6 +31,19 @@
         <h2>Admin Dashboard - Image Management</h2>
 
         <div class="image-section">
+          <h3>Logo Image</h3>
+          <div class="image-preview">
+            <img
+              id="logo-preview"
+              src="https://via.placeholder.com/50x50/FF6B6B/FFFFFF?text=Logo"
+              alt="Logo"
+            />
+          </div>
+          <input type="file" id="logo-file" accept="image/*" />
+          <button onclick="updateImage('logo')">Update Logo Image</button>
+        </div>
+
+        <div class="image-section">
           <h3>Hero Image</h3>
           <div class="image-preview">
             <img
@@ -48,8 +61,53 @@
           <div class="category-images">
             <div class="category-item">
               <img
+                id="homedecor-preview"
+                src="https://via.placeholder.com/200x200/BBCCAA/FFFFFF?text=Home+Decor+Gift"
+                alt="Home Decor"
+              />
+              <input type="file" id="homedecor-file" accept="image/*" />
+              <button onclick="updateImage('homedecor')">Update</button>
+            </div>
+            <div class="category-item">
+              <img
+                id="wallwatches-preview"
+                src="https://via.placeholder.com/200x200/AABBCC/FFFFFF?text=Wall+Watches+Gift"
+                alt="Wall Watches"
+              />
+              <input type="file" id="wallwatches-file" accept="image/*" />
+              <button onclick="updateImage('wallwatches')">Update</button>
+            </div>
+            <div class="category-item">
+              <img
+                id="photoframes-preview"
+                src="https://via.placeholder.com/200x200/CCAABB/FFFFFF?text=Photo+Frames+Gift"
+                alt="Photo Frames"
+              />
+              <input type="file" id="photoframes-file" accept="image/*" />
+              <button onclick="updateImage('photoframes')">Update</button>
+            </div>
+            <div class="category-item">
+              <img
+                id="godstatue-preview"
+                src="https://via.placeholder.com/200x200/AACCBB/FFFFFF?text=God+Statue+Gift"
+                alt="God Statue"
+              />
+              <input type="file" id="godstatue-file" accept="image/*" />
+              <button onclick="updateImage('godstatue')">Update</button>
+            </div>
+            <div class="category-item">
+              <img
+                id="corporate-preview"
+                src="https://via.placeholder.com/200x200/BB8FCE/FFFFFF?text=Corporate+Gift"
+                alt="Corporate"
+              />
+              <input type="file" id="corporate-file" accept="image/*" />
+              <button onclick="updateImage('corporate')">Update</button>
+            </div>
+            <div class="category-item">
+              <img
                 id="birthday-preview"
-                src="https://via.placeholder.com/200x200/4ECDC4/FFFFFF?text=Birthday"
+                src="https://via.placeholder.com/200x200/4ECDC4/FFFFFF?text=Birthday+Gift"
                 alt="Birthday"
               />
               <input type="file" id="birthday-file" accept="image/*" />
@@ -57,17 +115,8 @@
             </div>
             <div class="category-item">
               <img
-                id="anniversary-preview"
-                src="https://via.placeholder.com/200x200/45B7D1/FFFFFF?text=Anniversary"
-                alt="Anniversary"
-              />
-              <input type="file" id="anniversary-file" accept="image/*" />
-              <button onclick="updateImage('anniversary')">Update</button>
-            </div>
-            <div class="category-item">
-              <img
                 id="wedding-preview"
-                src="https://via.placeholder.com/200x200/F7DC6F/FFFFFF?text=Wedding"
+                src="https://via.placeholder.com/200x200/F7DC6F/FFFFFF?text=Wedding+Gift"
                 alt="Wedding"
               />
               <input type="file" id="wedding-file" accept="image/*" />
@@ -75,12 +124,48 @@
             </div>
             <div class="category-item">
               <img
-                id="corporate-preview"
-                src="https://via.placeholder.com/200x200/BB8FCE/FFFFFF?text=Corporate"
-                alt="Corporate"
+                id="grocery-preview"
+                src="https://via.placeholder.com/200x200/CCBBAA/FFFFFF?text=Grocery+Gift"
+                alt="Grocery"
               />
-              <input type="file" id="corporate-file" accept="image/*" />
-              <button onclick="updateImage('corporate')">Update</button>
+              <input type="file" id="grocery-file" accept="image/*" />
+              <button onclick="updateImage('grocery')">Update</button>
+            </div>
+            <div class="category-item">
+              <img
+                id="anniversary-preview"
+                src="https://via.placeholder.com/200x200/45B7D1/FFFFFF?text=Anniversary+Gift"
+                alt="Anniversary"
+              />
+              <input type="file" id="anniversary-file" accept="image/*" />
+              <button onclick="updateImage('anniversary')">Update</button>
+            </div>
+            <div class="category-item">
+              <img
+                id="seasonablegift-preview"
+                src="https://via.placeholder.com/200x200/AAFFBB/FFFFFF?text=Seasonable+Gift"
+                alt="Seasonable Gift"
+              />
+              <input type="file" id="seasonablegift-file" accept="image/*" />
+              <button onclick="updateImage('seasonablegift')">Update</button>
+            </div>
+            <div class="category-item">
+              <img
+                id="wallart-preview"
+                src="https://via.placeholder.com/200x200/BBAACC/FFFFFF?text=Wall+Art+Gift"
+                alt="Wall Art"
+              />
+              <input type="file" id="wallart-file" accept="image/*" />
+              <button onclick="updateImage('wallart')">Update</button>
+            </div>
+            <div class="category-item">
+              <img
+                id="valentinegift-preview"
+                src="https://via.placeholder.com/200x200/FFBBAA/FFFFFF?text=Valentine+Gift"
+                alt="Valentine Gift"
+              />
+              <input type="file" id="valentinegift-file" accept="image/*" />
+              <button onclick="updateImage('valentinegift')">Update</button>
             </div>
           </div>
         </div>
@@ -139,6 +224,503 @@
           </div>
           <input type="file" id="about-file" accept="image/*" />
           <button onclick="updateImage('about')">Update About Image</button>
+        </div>
+
+        <div class="image-section">
+          <h3>Carousel Images</h3>
+          <div id="carousel-container">
+            <div class="product-item-admin">
+              <img
+                id="carousel1-preview"
+                src="https://via.placeholder.com/800x400/FF6B6B/FFFFFF?text=Image+1"
+                alt="Carousel 1"
+              />
+              <input type="file" id="carousel1-file" accept="image/*" />
+              <button onclick="updateImage('carousel1')">Update</button>
+            </div>
+            <div class="product-item-admin">
+              <img
+                id="carousel2-preview"
+                src="https://via.placeholder.com/800x400/4ECDC4/FFFFFF?text=Image+2"
+                alt="Carousel 2"
+              />
+              <input type="file" id="carousel2-file" accept="image/*" />
+              <button onclick="updateImage('carousel2')">Update</button>
+            </div>
+            <div class="product-item-admin">
+              <img
+                id="carousel3-preview"
+                src="https://via.placeholder.com/800x400/45B7D1/FFFFFF?text=Image+3"
+                alt="Carousel 3"
+              />
+              <input type="file" id="carousel3-file" accept="image/*" />
+              <button onclick="updateImage('carousel3')">Update</button>
+            </div>
+            <div class="product-item-admin">
+              <img
+                id="carousel4-preview"
+                src="https://via.placeholder.com/800x400/F7DC6F/FFFFFF?text=Image+4"
+                alt="Carousel 4"
+              />
+              <input type="file" id="carousel4-file" accept="image/*" />
+              <button onclick="updateImage('carousel4')">Update</button>
+            </div>
+            <div class="product-item-admin">
+              <img
+                id="carousel5-preview"
+                src="https://via.placeholder.com/800x400/BB8FCE/FFFFFF?text=Image+5"
+                alt="Carousel 5"
+              />
+              <input type="file" id="carousel5-file" accept="image/*" />
+              <button onclick="updateImage('carousel5')">Update</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-section">
+          <h3>Home Decor Gift Images</h3>
+          <div class="category-images">
+            <div class="category-item">
+              <img id="homedecor1-preview" src="https://via.placeholder.com/200x200/BBCCAA/FFFFFF?text=Home+Decor+1" alt="Home Decor 1" />
+              <input type="file" id="homedecor1-file" accept="image/*" />
+              <button onclick="updateImage('homedecor1')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="homedecor2-preview" src="https://via.placeholder.com/200x200/BBCCAA/FFFFFF?text=Home+Decor+2" alt="Home Decor 2" />
+              <input type="file" id="homedecor2-file" accept="image/*" />
+              <button onclick="updateImage('homedecor2')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="homedecor3-preview" src="https://via.placeholder.com/200x200/BBCCAA/FFFFFF?text=Home+Decor+3" alt="Home Decor 3" />
+              <input type="file" id="homedecor3-file" accept="image/*" />
+              <button onclick="updateImage('homedecor3')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="homedecor4-preview" src="https://via.placeholder.com/200x200/BBCCAA/FFFFFF?text=Home+Decor+4" alt="Home Decor 4" />
+              <input type="file" id="homedecor4-file" accept="image/*" />
+              <button onclick="updateImage('homedecor4')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="homedecor5-preview" src="https://via.placeholder.com/200x200/BBCCAA/FFFFFF?text=Home+Decor+5" alt="Home Decor 5" />
+              <input type="file" id="homedecor5-file" accept="image/*" />
+              <button onclick="updateImage('homedecor5')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="homedecor6-preview" src="https://via.placeholder.com/200x200/BBCCAA/FFFFFF?text=Home+Decor+6" alt="Home Decor 6" />
+              <input type="file" id="homedecor6-file" accept="image/*" />
+              <button onclick="updateImage('homedecor6')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="homedecor7-preview" src="https://via.placeholder.com/200x200/BBCCAA/FFFFFF?text=Home+Decor+7" alt="Home Decor 7" />
+              <input type="file" id="homedecor7-file" accept="image/*" />
+              <button onclick="updateImage('homedecor7')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="homedecor8-preview" src="https://via.placeholder.com/200x200/BBCCAA/FFFFFF?text=Home+Decor+8" alt="Home Decor 8" />
+              <input type="file" id="homedecor8-file" accept="image/*" />
+              <button onclick="updateImage('homedecor8')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="homedecor9-preview" src="https://via.placeholder.com/200x200/BBCCAA/FFFFFF?text=Home+Decor+9" alt="Home Decor 9" />
+              <input type="file" id="homedecor9-file" accept="image/*" />
+              <button onclick="updateImage('homedecor9')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="homedecor10-preview" src="https://via.placeholder.com/200x200/BBCCAA/FFFFFF?text=Home+Decor+10" alt="Home Decor 10" />
+              <input type="file" id="homedecor10-file" accept="image/*" />
+              <button onclick="updateImage('homedecor10')">Update</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-section">
+          <h3>Wall Watches Gift Images</h3>
+          <div class="category-images">
+            <div class="category-item">
+              <img id="wallwatches1-preview" src="https://via.placeholder.com/200x200/AABBCC/FFFFFF?text=Wall+Watches+1" alt="Wall Watches 1" />
+              <input type="file" id="wallwatches1-file" accept="image/*" />
+              <button onclick="updateImage('wallwatches1')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="wallwatches2-preview" src="https://via.placeholder.com/200x200/AABBCC/FFFFFF?text=Wall+Watches+2" alt="Wall Watches 2" />
+              <input type="file" id="wallwatches2-file" accept="image/*" />
+              <button onclick="updateImage('wallwatches2')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="wallwatches3-preview" src="https://via.placeholder.com/200x200/AABBCC/FFFFFF?text=Wall+Watches+3" alt="Wall Watches 3" />
+              <input type="file" id="wallwatches3-file" accept="image/*" />
+              <button onclick="updateImage('wallwatches3')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="wallwatches4-preview" src="https://via.placeholder.com/200x200/AABBCC/FFFFFF?text=Wall+Watches+4" alt="Wall Watches 4" />
+              <input type="file" id="wallwatches4-file" accept="image/*" />
+              <button onclick="updateImage('wallwatches4')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="wallwatches5-preview" src="https://via.placeholder.com/200x200/AABBCC/FFFFFF?text=Wall+Watches+5" alt="Wall Watches 5" />
+              <input type="file" id="wallwatches5-file" accept="image/*" />
+              <button onclick="updateImage('wallwatches5')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="wallwatches6-preview" src="https://via.placeholder.com/200x200/AABBCC/FFFFFF?text=Wall+Watches+6" alt="Wall Watches 6" />
+              <input type="file" id="wallwatches6-file" accept="image/*" />
+              <button onclick="updateImage('wallwatches6')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="wallwatches7-preview" src="https://via.placeholder.com/200x200/AABBCC/FFFFFF?text=Wall+Watches+7" alt="Wall Watches 7" />
+              <input type="file" id="wallwatches7-file" accept="image/*" />
+              <button onclick="updateImage('wallwatches7')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="wallwatches8-preview" src="https://via.placeholder.com/200x200/AABBCC/FFFFFF?text=Wall+Watches+8" alt="Wall Watches 8" />
+              <input type="file" id="wallwatches8-file" accept="image/*" />
+              <button onclick="updateImage('wallwatches8')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="wallwatches9-preview" src="https://via.placeholder.com/200x200/AABBCC/FFFFFF?text=Wall+Watches+9" alt="Wall Watches 9" />
+              <input type="file" id="wallwatches9-file" accept="image/*" />
+              <button onclick="updateImage('wallwatches9')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="wallwatches10-preview" src="https://via.placeholder.com/200x200/AABBCC/FFFFFF?text=Wall+Watches+10" alt="Wall Watches 10" />
+              <input type="file" id="wallwatches10-file" accept="image/*" />
+              <button onclick="updateImage('wallwatches10')">Update</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-section">
+          <h3>Photo Frames Gift Images</h3>
+          <div class="category-images">
+            <div class="category-item">
+              <img id="photoframes1-preview" src="https://via.placeholder.com/200x200/CCAABB/FFFFFF?text=Photo+Frames+1" alt="Photo Frames 1" />
+              <input type="file" id="photoframes1-file" accept="image/*" />
+              <button onclick="updateImage('photoframes1')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="photoframes2-preview" src="https://via.placeholder.com/200x200/CCAABB/FFFFFF?text=Photo+Frames+2" alt="Photo Frames 2" />
+              <input type="file" id="photoframes2-file" accept="image/*" />
+              <button onclick="updateImage('photoframes2')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="photoframes3-preview" src="https://via.placeholder.com/200x200/CCAABB/FFFFFF?text=Photo+Frames+3" alt="Photo Frames 3" />
+              <input type="file" id="photoframes3-file" accept="image/*" />
+              <button onclick="updateImage('photoframes3')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="photoframes4-preview" src="https://via.placeholder.com/200x200/CCAABB/FFFFFF?text=Photo+Frames+4" alt="Photo Frames 4" />
+              <input type="file" id="photoframes4-file" accept="image/*" />
+              <button onclick="updateImage('photoframes4')">Update</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-section">
+          <h3>God Statue Gift Images</h3>
+          <div class="category-images">
+            <div class="category-item">
+              <img id="godstatue1-preview" src="https://via.placeholder.com/200x200/AACCBB/FFFFFF?text=God+Statue+1" alt="God Statue 1" />
+              <input type="file" id="godstatue1-file" accept="image/*" />
+              <button onclick="updateImage('godstatue1')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="godstatue2-preview" src="https://via.placeholder.com/200x200/AACCBB/FFFFFF?text=God+Statue+2" alt="God Statue 2" />
+              <input type="file" id="godstatue2-file" accept="image/*" />
+              <button onclick="updateImage('godstatue2')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="godstatue3-preview" src="https://via.placeholder.com/200x200/AACCBB/FFFFFF?text=God+Statue+3" alt="God Statue 3" />
+              <input type="file" id="godstatue3-file" accept="image/*" />
+              <button onclick="updateImage('godstatue3')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="godstatue4-preview" src="https://via.placeholder.com/200x200/AACCBB/FFFFFF?text=God+Statue+4" alt="God Statue 4" />
+              <input type="file" id="godstatue4-file" accept="image/*" />
+              <button onclick="updateImage('godstatue4')">Update</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-section">
+          <h3>Corporate Gift Images</h3>
+          <div class="category-images">
+            <div class="category-item">
+              <img id="corporate1-preview" src="https://via.placeholder.com/200x200/BB8FCE/FFFFFF?text=Corporate+1" alt="Corporate 1" />
+              <input type="file" id="corporate1-file" accept="image/*" />
+              <button onclick="updateImage('corporate1')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="corporate2-preview" src="https://via.placeholder.com/200x200/BB8FCE/FFFFFF?text=Corporate+2" alt="Corporate 2" />
+              <input type="file" id="corporate2-file" accept="image/*" />
+              <button onclick="updateImage('corporate2')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="corporate3-preview" src="https://via.placeholder.com/200x200/BB8FCE/FFFFFF?text=Corporate+3" alt="Corporate 3" />
+              <input type="file" id="corporate3-file" accept="image/*" />
+              <button onclick="updateImage('corporate3')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="corporate4-preview" src="https://via.placeholder.com/200x200/BB8FCE/FFFFFF?text=Corporate+4" alt="Corporate 4" />
+              <input type="file" id="corporate4-file" accept="image/*" />
+              <button onclick="updateImage('corporate4')">Update</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-section">
+          <h3>Birthday Gift Images</h3>
+          <div class="category-images">
+            <div class="category-item">
+              <img id="birthday1-preview" src="https://via.placeholder.com/200x200/4ECDC4/FFFFFF?text=Birthday+1" alt="Birthday 1" />
+              <input type="file" id="birthday1-file" accept="image/*" />
+              <button onclick="updateImage('birthday1')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="birthday2-preview" src="https://via.placeholder.com/200x200/4ECDC4/FFFFFF?text=Birthday+2" alt="Birthday 2" />
+              <input type="file" id="birthday2-file" accept="image/*" />
+              <button onclick="updateImage('birthday2')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="birthday3-preview" src="https://via.placeholder.com/200x200/4ECDC4/FFFFFF?text=Birthday+3" alt="Birthday 3" />
+              <input type="file" id="birthday3-file" accept="image/*" />
+              <button onclick="updateImage('birthday3')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="birthday4-preview" src="https://via.placeholder.com/200x200/4ECDC4/FFFFFF?text=Birthday+4" alt="Birthday 4" />
+              <input type="file" id="birthday4-file" accept="image/*" />
+              <button onclick="updateImage('birthday4')">Update</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-section">
+          <h3>Wedding Gift Images</h3>
+          <div class="category-images">
+            <div class="category-item">
+              <img id="wedding1-preview" src="https://via.placeholder.com/200x200/F7DC6F/FFFFFF?text=Wedding+1" alt="Wedding 1" />
+              <input type="file" id="wedding1-file" accept="image/*" />
+              <button onclick="updateImage('wedding1')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="wedding2-preview" src="https://via.placeholder.com/200x200/F7DC6F/FFFFFF?text=Wedding+2" alt="Wedding 2" />
+              <input type="file" id="wedding2-file" accept="image/*" />
+              <button onclick="updateImage('wedding2')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="wedding3-preview" src="https://via.placeholder.com/200x200/F7DC6F/FFFFFF?text=Wedding+3" alt="Wedding 3" />
+              <input type="file" id="wedding3-file" accept="image/*" />
+              <button onclick="updateImage('wedding3')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="wedding4-preview" src="https://via.placeholder.com/200x200/F7DC6F/FFFFFF?text=Wedding+4" alt="Wedding 4" />
+              <input type="file" id="wedding4-file" accept="image/*" />
+              <button onclick="updateImage('wedding4')">Update</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-section">
+          <h3>Grocery Gift Images</h3>
+          <div class="category-images">
+            <div class="category-item">
+              <img id="grocery1-preview" src="https://via.placeholder.com/200x200/CCBBAA/FFFFFF?text=Grocery+1" alt="Grocery 1" />
+              <input type="file" id="grocery1-file" accept="image/*" />
+              <button onclick="updateImage('grocery1')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="grocery2-preview" src="https://via.placeholder.com/200x200/CCBBAA/FFFFFF?text=Grocery+2" alt="Grocery 2" />
+              <input type="file" id="grocery2-file" accept="image/*" />
+              <button onclick="updateImage('grocery2')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="grocery3-preview" src="https://via.placeholder.com/200x200/CCBBAA/FFFFFF?text=Grocery+3" alt="Grocery 3" />
+              <input type="file" id="grocery3-file" accept="image/*" />
+              <button onclick="updateImage('grocery3')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="grocery4-preview" src="https://via.placeholder.com/200x200/CCBBAA/FFFFFF?text=Grocery+4" alt="Grocery 4" />
+              <input type="file" id="grocery4-file" accept="image/*" />
+              <button onclick="updateImage('grocery4')">Update</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-section">
+          <h3>Anniversary Gift Images</h3>
+          <div class="category-images">
+            <div class="category-item">
+              <img id="anniversary1-preview" src="https://via.placeholder.com/200x200/45B7D1/FFFFFF?text=Anniversary+1" alt="Anniversary 1" />
+              <input type="file" id="anniversary1-file" accept="image/*" />
+              <button onclick="updateImage('anniversary1')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="anniversary2-preview" src="https://via.placeholder.com/200x200/45B7D1/FFFFFF?text=Anniversary+2" alt="Anniversary 2" />
+              <input type="file" id="anniversary2-file" accept="image/*" />
+              <button onclick="updateImage('anniversary2')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="anniversary3-preview" src="https://via.placeholder.com/200x200/45B7D1/FFFFFF?text=Anniversary+3" alt="Anniversary 3" />
+              <input type="file" id="anniversary3-file" accept="image/*" />
+              <button onclick="updateImage('anniversary3')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="anniversary4-preview" src="https://via.placeholder.com/200x200/45B7D1/FFFFFF?text=Anniversary+4" alt="Anniversary 4" />
+              <input type="file" id="anniversary4-file" accept="image/*" />
+              <button onclick="updateImage('anniversary4')">Update</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-section">
+          <h3>Seasonable Gift Images</h3>
+          <div class="category-images">
+            <div class="category-item">
+              <img id="seasonablegift1-preview" src="https://via.placeholder.com/200x200/AAFFBB/FFFFFF?text=Seasonable+1" alt="Seasonable 1" />
+              <input type="file" id="seasonablegift1-file" accept="image/*" />
+              <button onclick="updateImage('seasonablegift1')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="seasonablegift2-preview" src="https://via.placeholder.com/200x200/AAFFBB/FFFFFF?text=Seasonable+2" alt="Seasonable 2" />
+              <input type="file" id="seasonablegift2-file" accept="image/*" />
+              <button onclick="updateImage('seasonablegift2')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="seasonablegift3-preview" src="https://via.placeholder.com/200x200/AAFFBB/FFFFFF?text=Seasonable+3" alt="Seasonable 3" />
+              <input type="file" id="seasonablegift3-file" accept="image/*" />
+              <button onclick="updateImage('seasonablegift3')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="seasonablegift4-preview" src="https://via.placeholder.com/200x200/AAFFBB/FFFFFF?text=Seasonable+4" alt="Seasonable 4" />
+              <input type="file" id="seasonablegift4-file" accept="image/*" />
+              <button onclick="updateImage('seasonablegift4')">Update</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-section">
+          <h3>Wall Art Gift Images</h3>
+          <div class="category-images">
+            <div class="category-item">
+              <img id="wallart1-preview" src="https://via.placeholder.com/200x200/BBAACC/FFFFFF?text=Wall+Art+1" alt="Wall Art 1" />
+              <input type="file" id="wallart1-file" accept="image/*" />
+              <button onclick="updateImage('wallart1')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="wallart2-preview" src="https://via.placeholder.com/200x200/BBAACC/FFFFFF?text=Wall+Art+2" alt="Wall Art 2" />
+              <input type="file" id="wallart2-file" accept="image/*" />
+              <button onclick="updateImage('wallart2')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="wallart3-preview" src="https://via.placeholder.com/200x200/BBAACC/FFFFFF?text=Wall+Art+3" alt="Wall Art 3" />
+              <input type="file" id="wallart3-file" accept="image/*" />
+              <button onclick="updateImage('wallart3')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="wallart4-preview" src="https://via.placeholder.com/200x200/BBAACC/FFFFFF?text=Wall+Art+4" alt="Wall Art 4" />
+              <input type="file" id="wallart4-file" accept="image/*" />
+              <button onclick="updateImage('wallart4')">Update</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-section">
+          <h3>Valentine Gift Images</h3>
+          <div class="category-images">
+            <div class="category-item">
+              <img id="valentinegift1-preview" src="https://via.placeholder.com/200x200/FFBBAA/FFFFFF?text=Valentine+1" alt="Valentine 1" />
+              <input type="file" id="valentinegift1-file" accept="image/*" />
+              <button onclick="updateImage('valentinegift1')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="valentinegift2-preview" src="https://via.placeholder.com/200x200/FFBBAA/FFFFFF?text=Valentine+2" alt="Valentine 2" />
+              <input type="file" id="valentinegift2-file" accept="image/*" />
+              <button onclick="updateImage('valentinegift2')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="valentinegift3-preview" src="https://via.placeholder.com/200x200/FFBBAA/FFFFFF?text=Valentine+3" alt="Valentine 3" />
+              <input type="file" id="valentinegift3-file" accept="image/*" />
+              <button onclick="updateImage('valentinegift3')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="valentinegift4-preview" src="https://via.placeholder.com/200x200/FFBBAA/FFFFFF?text=Valentine+4" alt="Valentine 4" />
+              <input type="file" id="valentinegift4-file" accept="image/*" />
+              <button onclick="updateImage('valentinegift4')">Update</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-section">
+          <h3>Featured Video</h3>
+          <video id="video-preview" controls style="max-width: 100%; height: auto;">
+            <source src="" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <input type="file" id="video-file" accept="video/*" />
+          <button onclick="updateImage('video')">Update Video</button>
+        </div>
+
+        <div class="image-section">
+          <h3>Rose Bouquet Images</h3>
+          <div class="category-images">
+            <div class="category-item">
+              <img id="product11-preview" src="https://via.placeholder.com/200x200/FF9999/FFFFFF?text=Rose+Bouquet+2" alt="Rose Bouquet 2" />
+              <input type="file" id="product11-file" accept="image/*" />
+              <button onclick="updateImage('product11')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="product12-preview" src="https://via.placeholder.com/200x200/FF9999/FFFFFF?text=Rose+Bouquet+3" alt="Rose Bouquet 3" />
+              <input type="file" id="product12-file" accept="image/*" />
+              <button onclick="updateImage('product12')">Update</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-section">
+          <h3>Chocolate Box Images</h3>
+          <div class="category-images">
+            <div class="category-item">
+              <img id="product21-preview" src="https://via.placeholder.com/200x200/99FF99/FFFFFF?text=Chocolate+Box+2" alt="Chocolate Box 2" />
+              <input type="file" id="product21-file" accept="image/*" />
+              <button onclick="updateImage('product21')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="product22-preview" src="https://via.placeholder.com/200x200/99FF99/FFFFFF?text=Chocolate+Box+3" alt="Chocolate Box 3" />
+              <input type="file" id="product22-file" accept="image/*" />
+              <button onclick="updateImage('product22')">Update</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-section">
+          <h3>Luxury Perfume Images</h3>
+          <div class="category-images">
+            <div class="category-item">
+              <img id="product31-preview" src="https://via.placeholder.com/200x200/9999FF/FFFFFF?text=Perfume+2" alt="Perfume 2" />
+              <input type="file" id="product31-file" accept="image/*" />
+              <button onclick="updateImage('product31')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="product32-preview" src="https://via.placeholder.com/200x200/9999FF/FFFFFF?text=Perfume+3" alt="Perfume 3" />
+              <input type="file" id="product32-file" accept="image/*" />
+              <button onclick="updateImage('product32')">Update</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-section">
+          <h3>Elegant Jewelry Images</h3>
+          <div class="category-images">
+            <div class="category-item">
+              <img id="product41-preview" src="https://via.placeholder.com/200x200/FFFF99/FFFFFF?text=Jewelry+2" alt="Jewelry 2" />
+              <input type="file" id="product41-file" accept="image/*" />
+              <button onclick="updateImage('product41')">Update</button>
+            </div>
+            <div class="category-item">
+              <img id="product42-preview" src="https://via.placeholder.com/200x200/FFFF99/FFFFFF?text=Jewelry+3" alt="Jewelry 3" />
+              <input type="file" id="product42-file" accept="image/*" />
+              <button onclick="updateImage('product42')">Update</button>
+            </div>
+          </div>
         </div>
 
         <button onclick="logout()">Logout</button>
